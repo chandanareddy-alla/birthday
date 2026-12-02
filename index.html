@@ -143,6 +143,68 @@ img{display:block; max-width:100%;}
   80%{transform:translateX(6px);}
 }
 
+/* ============ SCREEN 2 : TEAM MESSAGES ============ */
+.screen-gift{
+  background:
+    radial-gradient(ellipse at 50% 40%, var(--red-main) 0%, var(--red-deep) 55%, var(--red-dark) 100%);
+  overflow-y:auto;
+}
+.gift-content{
+  position:relative; z-index:2; width:min(100%,680px); margin:auto;
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+  padding:28px 0;
+}
+.gift-heading{
+  color:var(--cream); font-family:var(--font-script); font-size:clamp(38px,7vw,58px);
+  text-shadow:0 0 20px rgba(255,247,223,.35); margin-bottom:8px;
+}
+.gift-intro{color:rgba(255,247,223,.78); font-size:13px; margin-bottom:26px;}
+.gift-box{
+  width:clamp(150px,28vw,210px); aspect-ratio:1; border-radius:28px;
+  display:flex; flex-direction:column; justify-content:center; align-items:center; gap:8px;
+  background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.08));
+  border:1px solid rgba(255,247,223,.38); color:var(--cream);
+  box-shadow:0 20px 50px rgba(0,0,0,.24),inset 0 0 30px rgba(255,255,255,.08);
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.gift-box:hover{transform:translateY(-5px) scale(1.03); box-shadow:0 26px 56px rgba(0,0,0,.3);}
+.gift-box:active{transform:scale(.97);}
+.gift-box-icon{font-size:clamp(66px,13vw,96px); line-height:1; filter:drop-shadow(0 6px 8px rgba(0,0,0,.2));}
+.gift-box-label{font-size:12px; font-weight:600; letter-spacing:1px;}
+.gift-screen.opened .gift-present{display:none;}
+.gift-message{width:min(100%,620px); display:none;}
+.gift-screen.opened .gift-message{display:block; animation:letterIn .45s ease both;}
+.gift-message-count{color:var(--gold); font-size:11px; font-weight:600; letter-spacing:3px; margin-bottom:10px;}
+.gift-message-card{
+  background:var(--paper); border-radius:8px; padding:clamp(20px,5vw,36px);
+  box-shadow:0 24px 60px rgba(0,0,0,.3); text-align:left;
+}
+.gift-message-title{
+  color:var(--red-deep); font-family:var(--font-script); font-size:clamp(28px,5vw,38px);
+  line-height:1.1; text-align:center; margin-bottom:16px;
+}
+.gift-message-body{
+  color:var(--ink); font-family:var(--font-serif); font-size:clamp(16px,2.4vw,19px);
+  line-height:1.55; white-space:pre-line; max-height:min(45vh,420px); overflow-y:auto;
+  padding:0 5px;
+}
+.gift-message-sender{
+  color:var(--red-deep); font-family:var(--font-script); font-size:26px;
+  text-align:right; margin-top:14px;
+}
+.gift-message-controls{
+  display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:18px;
+}
+.gift-nav{
+  border:1px solid rgba(255,247,223,.55); border-radius:30px; color:var(--cream);
+  padding:10px 18px; font-size:12px; font-weight:500; transition:background .2s ease, transform .15s ease;
+}
+.gift-nav:hover{background:rgba(255,255,255,.14);}
+.gift-nav:active{transform:scale(.96);}
+.gift-nav:disabled{opacity:.35; cursor:default;}
+.gift-nav.continue{background:var(--cream); color:var(--red-dark); border-color:var(--cream); font-weight:600;}
+.gift-nav[hidden]{display:none;}
+
 .keypad{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
 .keypad button{
   width:clamp(46px,10vw,56px); height:clamp(46px,10vw,56px);
@@ -367,6 +429,10 @@ img{display:block; max-width:100%;}
 @media(max-width:640px){
   .pin-wrap{flex-direction:column; gap:26px;}
   .screen-letter{overflow-x:hidden; overflow-y:auto; align-items:safe center;}
+  .gift-content{padding:24px 0;}
+  .gift-message-body{max-height:42vh;}
+  .gift-message-controls{gap:8px;}
+  .gift-nav{padding:10px 12px; font-size:11px;}
   .letter-wrap{flex-direction:column; align-items:center; gap:14px; margin:auto 0;}
   .memory-stack{width:min(100%,360px); gap:12px;}
   .memory-stack .ph{padding:7px 7px 10px;}
@@ -396,7 +462,35 @@ img{display:block; max-width:100%;}
   </div>
 </section>
 
-<!-- SCREEN 2 : LETTER + MEMORIES -->
+<!-- SCREEN 2 : TEAM MESSAGES -->
+<section class="screen screen-red screen-gift" id="screen-gift">
+  <div class="particles" id="particles-gift"></div>
+  <div class="gift-content gift-screen" id="gift-screen">
+    <div class="gift-present">
+      <h1 class="gift-heading">A little surprise for you</h1>
+      <p class="gift-intro">We gathered some birthday love from everyone on the team.</p>
+      <button class="gift-box" id="open-gift" aria-label="Open your birthday gift">
+        <span class="gift-box-icon" aria-hidden="true">🎁</span>
+        <span class="gift-box-label">OPEN YOUR GIFT</span>
+      </button>
+    </div>
+    <div class="gift-message" aria-live="polite">
+      <div class="gift-message-count" id="gift-message-count"></div>
+      <article class="gift-message-card">
+        <h2 class="gift-message-title" id="gift-message-title"></h2>
+        <p class="gift-message-body" id="gift-message-body"></p>
+        <div class="gift-message-sender" id="gift-message-sender"></div>
+      </article>
+      <div class="gift-message-controls">
+        <button class="gift-nav" id="gift-previous">← Previous</button>
+        <button class="gift-nav continue" id="gift-next">Next message →</button>
+        <button class="gift-nav continue" id="gift-continue" hidden>Continue to birthday →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREEN 3 : LETTER + MEMORIES -->
 <section class="screen screen-red screen-letter" id="screen-letter">
   <div class="particles" id="particles-letter"></div>
   <div class="letter-wrap">
@@ -413,7 +507,7 @@ img{display:block; max-width:100%;}
   </div>
 </section>
 
-<!-- SCREEN 3 : MAKE A WISH -->
+<!-- SCREEN 4 : MAKE A WISH -->
 <section class="screen screen-night screen-wish" id="screen-wish">
   <div class="particles" id="particles-wish"></div>
   <div class="wish-content">
@@ -442,7 +536,7 @@ img{display:block; max-width:100%;}
   </div>
 </section>
 
-<!-- SCREEN 4 : FINAL CELEBRATION -->
+<!-- SCREEN 5 : FINAL CELEBRATION -->
 <section class="screen screen-red screen-final" id="screen-final">
   <div class="particles" id="particles-final"></div>
   <div class="final-memories" id="final-memories"></div>
@@ -468,6 +562,63 @@ const CONFIG = {
   memoryImages: [
     { src: "./suma-portrait.png", alt: "Suma smiling in a portrait", caption: "That lovely smile ♡" },
     { src: "./suma-at-work.png", alt: "Suma at the office", caption: "Leading with heart ♡" }
+  ],
+  teamMessages: [
+    {
+      title: "Happy Birthday, Suma! 🎂💖",
+      body: "Thank you for listening to all my random ideas, complaints, and problems, and thank you for always being there. You are the most lovable and supportive person for us, and you truly deserve so much.\n\nWishing you more smiles, more trips, and more love.",
+      sender: "Iswarya"
+    },
+    {
+      title: "Happy Birthday, Sumaa! 🥳🎂💐❤️",
+      body: "Your dedication, positive energy, and friendly nature make you such a special person to everyone around you. The way you manage the team, handle responsibilities, guide everyone, and keep things moving even when everything happens at once is truly admirable! 😄 You're definitely one of the strongest pillars of our organization.\n\nHonestly, managing a team is no easy task, especially when you have all of us around! 😂 But you handle it with so much patience, positivity, and a smile. We hope you continue to lead, inspire, motivate, and of course, tolerate all our little dramas! 🤭❤️\n\nMay your birthday be filled with laughter, happiness, love, and everything that makes you smile. Wishing you endless success, good health, exciting opportunities, and many beautiful moments ahead.\n\nToday, no meetings, no targets, no work pressure – just cake, celebrations, and unlimited happiness! 🎂😂\n\nKeep smiling, keep shining, and stay the wonderful person you are. Have the happiest birthday, Sumaa! ❤️✨",
+      sender: "Eeshitha"
+    },
+    {
+      title: "Happiest Birthday, Suma! 🥳🎊💐✨",
+      body: "You are truly one of the strongest members of our team, someone who keeps everything together with your dedication, positivity, and supportive nature. Beyond being an amazing leader, you're also a wonderful person who makes the journey more enjoyable for everyone. Your presence and encouragement mean a lot to us.\n\nMay your special day be filled with happiness, laughter, good health, and all the success you deserve. Keep inspiring us, keep shining, and keep being the amazing person you are!\n\nWishing you a fantastic year ahead! ❤️🎂🎉",
+      sender: "Chandana"
+    },
+    {
+      title: "Wishing you a very Happy Birthday, Ma’am! 🎉",
+      body: "Your guidance, leadership, and constant support inspire us to learn, grow, and give our best every day. May this special day bring you endless happiness, good health, and continued success. Wishing you many more wonderful years ahead! 🌸",
+      sender: "Vasu"
+    },
+    {
+      title: "Happiest Birthday! ✨",
+      body: "Happiest Birthday to one of the most important pillars of the HRA Groups family! Thank you for the constant guidance and support that you have given us. Your ability to lead with both clarity and kindness doesn't go unnoticed. Wishing you a wonderful year ahead and may you get everything you deserve! 🫶🏻",
+      sender: "Ahana"
+    },
+    {
+      title: "Happiest Birthday, Suma! ✨💐",
+      body: "Your dedication, positive attitude, and the way you lead and inspire others make you truly special. Your guidance and encouragement create a positive impact on everyone around you. May your special day bring you happiness, good health, and countless beautiful moments. Wishing you continued success, new achievements, and endless opportunities in the year ahead.\n\nKeep inspiring and shining! Have a wonderful birthday! 🎉🌷",
+      sender: "Anitha"
+    },
+    {
+      title: "Happy Birthday, Suma! 🥳🎊✨",
+      body: "Your positive attitude, supportive nature, and dedication towards your work make a wonderful difference to everyone around you. Your kindness, encouragement, and the way you handle responsibilities are truly inspiring.\n\nMay this special day bring you endless happiness, good health, peace, and success. May the year ahead open doors to new opportunities, bring you greater achievements, and fill your life with countless beautiful moments.\n\nWishing you a wonderful birthday and an amazing year ahead! Keep inspiring and keep smiling. 💐❤️",
+      sender: "Manoj"
+    },
+    {
+      title: "Best wishes to Suma Ma'am! 🌸",
+      body: "I truly appreciate the way you understand everyone, listen patiently, and handle every situation calmly without making anyone feel uncomfortable. Your supportive nature and problem-solving skills are admirable. You always find the right solution in a positive way.\n\nWishing you continued success and many more achievements! 👏",
+      sender: "Maha"
+    },
+    {
+      title: "Happy Birthday, Suma Gogineni! 🤩",
+      body: "Your positive attitude, courage, and dedication towards managing and leading all the teams are truly inspiring. The way you handle responsibilities, guide everyone, and keep things moving forward shows your strong leadership.\n\nWishing you continued success, happiness, good health, and many more achievements. May you keep inspiring everyone with your confidence and positive energy. Have a wonderful birthday! 🥳✨",
+      sender: "Sravani"
+    },
+    {
+      title: "Happy Birthday, Suma! 🥳",
+      body: "Wishing you endless happiness, success, and many more achievements ahead. One thing I genuinely admire about you is your leadership, the way you manage the team, coordinate with everyone, and keep things organised. Your ability to handle responsibilities with such confidence is truly inspiring. I would love to learn those leadership and management skills from you.\n\nKeep inspiring and growing. Wishing you a wonderful year ahead.",
+      sender: "Madavi"
+    },
+    {
+      title: "Happy Birthday, Suma! ❤️🎂",
+      body: "Wishing you a wonderful birthday filled with happiness, success, and everything you deserve!\n\nI genuinely want to appreciate you for all the hard work you put in and the way you manage everything so effortlessly. Thank you for being so supportive, understanding, and approachable.\n\nYour dedication, patience, and commitment towards the team are truly inspiring. We may not always say it, but all the effort you put in is noticed and appreciated.\n\nWishing you many more successful years ahead, lots of happiness, good health, and endless reasons to smile. Have a beautiful birthday! ❤️",
+      sender: "Sania"
+    }
   ],
   letterText: {
     title: "Birthday",
@@ -510,6 +661,7 @@ function spawnParticles(containerId, count, types){
   }
 }
 spawnParticles('particles-pin', 22, ['dot','gold','heart']);
+spawnParticles('particles-gift', 18, ['dot','gold','heart']);
 spawnParticles('particles-letter', 18, ['dot','gold','heart']);
 spawnParticles('particles-wish', 16, ['dot']);
 
@@ -554,7 +706,7 @@ function renderPin(){
   if(pinInput.length === CONFIG.password.length){
     if(pinInput === CONFIG.password){
       unlocking = true;
-      setTimeout(()=> goToScreen('screen-letter'), 500);
+      setTimeout(()=> goToScreen('screen-gift'), 500);
     } else {
       dotsEl.classList.remove('shake'); void dotsEl.offsetWidth;
       dotsEl.classList.add('shake');
@@ -563,7 +715,45 @@ function renderPin(){
   }
 }
 
-// ---------- screen 2 : LETTER ----------
+// ---------- screen 2 : TEAM MESSAGES ----------
+const giftScreen = $('#gift-screen');
+const giftPrevious = $('#gift-previous');
+const giftNext = $('#gift-next');
+const giftContinue = $('#gift-continue');
+let currentGiftMessage = 0;
+
+function renderGiftMessage(){
+  const message = CONFIG.teamMessages[currentGiftMessage];
+  $('#gift-message-count').textContent = `MESSAGE ${currentGiftMessage + 1} OF ${CONFIG.teamMessages.length}`;
+  $('#gift-message-title').textContent = message.title;
+  $('#gift-message-body').textContent = message.body;
+  $('#gift-message-sender').textContent = '— ' + message.sender;
+  giftPrevious.disabled = currentGiftMessage === 0;
+  giftNext.hidden = currentGiftMessage === CONFIG.teamMessages.length - 1;
+  giftContinue.hidden = currentGiftMessage !== CONFIG.teamMessages.length - 1;
+  $('#gift-message-body').scrollTop = 0;
+}
+
+$('#open-gift').addEventListener('click', ()=>{
+  currentGiftMessage = 0;
+  giftScreen.classList.add('opened');
+  renderGiftMessage();
+});
+giftPrevious.addEventListener('click', ()=>{
+  if(currentGiftMessage > 0){
+    currentGiftMessage--;
+    renderGiftMessage();
+  }
+});
+giftNext.addEventListener('click', ()=>{
+  if(currentGiftMessage < CONFIG.teamMessages.length - 1){
+    currentGiftMessage++;
+    renderGiftMessage();
+  }
+});
+giftContinue.addEventListener('click', ()=> goToScreen('screen-letter'));
+
+// ---------- screen 3 : LETTER ----------
 $('#letter-title').textContent = CONFIG.letterText.title;
 const letterBodyEl = $('#letter-body');
 const bodyLines = CONFIG.recipientName
